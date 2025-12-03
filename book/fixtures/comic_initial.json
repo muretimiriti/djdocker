@@ -1,0 +1,17 @@
+[
+    {
+        "model": "book.comic",
+        "pk": 1,
+        "fields": {"title": "Demon Slayer", "author": "Koyoharu Gotouge"}
+    },
+    {
+        "model": "book.comic",
+        "pk": 2,
+        "fields": {"title": "Jujutsu Kaisen", "author": "Akutami Gege"}
+    },
+    {
+        "model": "book.comic",
+        "pk": 3,
+        "fields": {"title": "NARUTO", "author": "Masashi Kishimoto"}
+    }
+]

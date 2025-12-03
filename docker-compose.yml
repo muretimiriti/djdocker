@@ -1,0 +1,42 @@
+version: '3'
+
+services:
+  db:
+    image: postgres:12
+    environment:
+      POSTGRES_DB: djdocker
+      POSTGRES_USER: pguser
+      POSTGRES_PASSWORD: pgpass
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d $${POSTGRES_DB} -U $${POSTGRES_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - ./data/db:/var/lib/postgresql/data
+
+    restart: always
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    command: python manage.py runserver 0.0.0.0:8000
+
+    volumes:
+      - .:/src
+
+    ports:
+      - "8000:8000"
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    restart: always
